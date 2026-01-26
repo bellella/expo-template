@@ -1,10 +1,11 @@
-import { Box } from "@/components/ui/box";
-import { Pressable } from "@/components/ui/pressable";
-import { Text } from "@/components/ui/text";
-import FontAwesome from "@expo/vector-icons/FontAwesome";
-import { useNavigation } from "@react-navigation/native";
-import { Link } from "expo-router";
-import { Image, View } from "react-native";
+import { Ionicons } from '@expo/vector-icons';
+import { Link, useRouter } from 'expo-router';
+import { Image, useColorScheme, View } from 'react-native';
+import { Box } from '@/components/ui/box';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
+import { useColors } from '@/lib/hooks/theme/useColors';
+
 type AppHeaderProps = {
   title?: string;
   left?: React.ReactNode;
@@ -12,7 +13,6 @@ type AppHeaderProps = {
   showLogo?: boolean;
   showBackButton?: boolean;
   showSearch?: boolean;
-  showCart?: boolean;
 };
 
 export function AppHeader({
@@ -21,19 +21,28 @@ export function AppHeader({
   right,
   showLogo = false,
   showBackButton = false,
-  showCart = false,
   showSearch = false,
 }: AppHeaderProps) {
-  const navigation = useNavigation();
+  const router = useRouter();
+  const { colors } = useColors();
+  const iconColor = colors.primary;
+
+  const handleBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/');
+    }
+  };
 
   return (
     <View className="w-screen items-center">
-      <View className="bg-white h-[50px] max-w-app self-center w-full flex-row justify-between items-center px-4 py-3 z-50">
-        <View>
+      <View className="max-w-app z-50 h-[50px] w-full flex-row items-center justify-between self-center px-4 py-3">
+        <View className="w-1/4">
           {left}
           {showBackButton && (
-            <Pressable onPress={() => navigation.goBack()}>
-              <FontAwesome name="chevron-left" size={20} />
+            <Pressable onPress={handleBack}>
+              <Ionicons name="chevron-back" size={20} color={iconColor} />
             </Pressable>
           )}
           <View />
@@ -45,33 +54,28 @@ export function AppHeader({
               }}
             >
               <Image
-                source={require("#/images/logo.png")}
+                source={require('#/images/logo.png')}
                 style={{
-                  width: "100%",
-                  height: "100%",
-                  resizeMode: "contain",
+                  width: '100%',
+                  height: '100%',
+                  resizeMode: 'contain',
                 }}
               />
             </Box>
           ) : null}
         </View>
-        <View>
+        <View className="flex-1">
           {title && (
-            <Text size="lg" bold className="text-center flex-1">
+            <Text size="lg" bold className="flex-1 text-center">
               {title}
             </Text>
           )}
         </View>
-        <View className="justify-self-end flex-row items-center gap-4">
+        <View className="w-1/4 flex-row items-center justify-end gap-4">
           {right}
           {showSearch && (
             <Link href="/">
-              <FontAwesome name="search" size={20} />
-            </Link>
-          )}
-          {showCart && (
-            <Link href="/">
-              <FontAwesome name="shopping-cart" size={20} />
+              <Ionicons name="search" size={20} color={iconColor} />
             </Link>
           )}
         </View>

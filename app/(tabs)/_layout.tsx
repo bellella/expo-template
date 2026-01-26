@@ -1,18 +1,17 @@
-import { Tabs } from "expo-router";
-import React from "react";
-import { HapticTab } from "@/components/haptic-tab";
-import { Colors } from "@/constants/theme";
-import { useColorScheme } from "@/hooks/use-color-scheme";
-import { Home, MessageCircle, Users, Settings } from "lucide-react-native";
-import { Icon } from "@/components/ui/icon";
+import { Tabs } from 'expo-router';
+import { Home, MessageCircle, Settings, Users } from 'lucide-react-native';
+import React from 'react';
+import { HapticTab } from '@/components/haptic-tab';
+import { Icon } from '@/components/ui/icon';
+import { useColors } from '@/lib/hooks/theme/useColors';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+  const { colors } = useColors();
+  const iconColor = colors.primary;
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
+        tabBarActiveTintColor: iconColor,
         headerShown: false,
         tabBarButton: HapticTab,
       }}
@@ -20,7 +19,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
+          title: 'Home',
           tabBarIcon: ({ color }) => (
             <Icon as={Home} size="xl" style={{ color }} />
           ),
@@ -29,7 +28,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="chats"
         options={{
-          title: "Chats",
+          title: 'Chats',
           tabBarIcon: ({ color }) => (
             <Icon as={MessageCircle} size="xl" style={{ color }} />
           ),
@@ -38,7 +37,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="friends"
         options={{
-          title: "Friends",
+          title: 'Friends',
           tabBarIcon: ({ color }) => (
             <Icon as={Users} size="xl" style={{ color }} />
           ),
@@ -47,7 +46,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="settings"
         options={{
-          title: "Settings",
+          title: 'Settings',
           tabBarIcon: ({ color }) => (
             <Icon as={Settings} size="xl" style={{ color }} />
           ),
@@ -57,6 +56,13 @@ export default function TabLayout() {
         name="explore"
         options={{
           href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="login"
+        options={{
+          href: null,
+          title: 'login',
         }}
       />
     </Tabs>
